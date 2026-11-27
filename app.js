@@ -27,13 +27,15 @@ function filtered(){
   return l;
 }
 const SL = [
+  ["", "", "", "", "", "", "nz"],
   ["Glow Naturally.", "Look Beautiful Everyday", "Premium Beauty & Cosmetics Collection", "", "skincare", "makeup"],
   ["Fresh Skin.", "Clean, Clear & Bright", "Face wash aur skincare ki original range", "facewash", "facewash", "cream"],
   ["Soft & Pure.", "Soap, Lotion & Care", "Roz marra ke liye original products", "soap", "soap", "lotion"]
 ];
 function home(){
+  const NZ = PRODUCTS.find(p => p.brand === "Nizwa" && /beauty cream/i.test(p.name)) || PRODUCTS.find(p => p.brand === "Nizwa") || PRODUCTS[0];
   const picks = BRANDS.map(b => PRODUCTS.find(p => p.brand === b)).filter(Boolean);
-  return `<div class="hero"><div class="slides" id="slides">${SL.map(s => `<div class="slide"><div class="tx"><small>${s[0]}</small><h2 class="serif">${s[1]}</h2><p>${s[2]}</p><button class="cta" data-go="${s[3]}">Shop Now &rarr;</button></div><div class="im">${[s[4], s[5]].map(c => `<img src="${(first(c) || PRODUCTS[0]).image}" alt="">`).join("")}</div></div>`).join("")}</div><div class="dots" id="dots">${SL.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div></div>
+  return `<div class="hero"><div class="slides" id="slides">${SL.map(s => s[6] ? `<div class="slide nz" data-id="${NZ.id}"><img class="ph" src="${MODEL}" alt=""><button class="cta">Shop Now &rarr;</button></div>` : `<div class="slide"><div class="tx"><small>${s[0]}</small><h2 class="serif">${s[1]}</h2><p>${s[2]}</p><button class="cta" ${s[3] === "" ? `data-brand="${(first(s[4]) || PRODUCTS[0]).brand}"` : `data-go="${s[3]}"`}>Shop Now &rarr;</button></div><div class="im">${[s[4], s[5]].map(c => `<img src="${(first(c) || PRODUCTS[0]).image}" alt="">`).join("")}</div></div>`).join("")}</div><div class="dots" id="dots">${SL.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div></div>
   <div class="cats">${CATS.map(c => `<button class="cat" data-cat="${c}"><span><img src="${first(c).image}" alt="" loading="lazy"></span>${CAT_LABEL[c]}</button>`).join("")}</div>
   <div class="sec"><h3 class="serif">Top Picks</h3><a data-go="">View all &rsaquo;</a></div><div class="row">${picks.map(card).join("")}</div>
   <div class="sec"><h3 class="serif">Naye Products</h3><a data-go="">View all &rsaquo;</a></div><div class="row">${PRODUCTS.slice(-8).reverse().map(card).join("")}</div>`;
@@ -253,4 +255,5 @@ navSync(false);
   document.addEventListener("touchend", () => { if (on && track && dx > GO){ hide(); doBack(); } else hide(); on = track = false; dx = 0; }, { passive: true });
   document.addEventListener("touchcancel", () => { hide(); on = track = false; dx = 0; }, { passive: true });
 })();
+
 

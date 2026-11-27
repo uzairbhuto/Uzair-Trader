@@ -191,3 +191,5 @@ main::-webkit-scrollbar,#sheet .body::-webkit-scrollbar,#pn2::-webkit-scrollbar{
 /* Left-edge swipe back bubble */
 #swb{position:absolute;left:0;top:50%;box-sizing:border-box;width:38px;height:38px;min-width:38px;min-height:38px;padding:0;margin-top:-19px;border-radius:50%;overflow:hidden;background:#26232be8;display:grid;place-items:center;opacity:0;transform:translateX(-44px);transition:transform .18s ease,opacity .18s;z-index:60;pointer-events:none}
 #swb svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+.slide.nz{position:relative;overflow:hidden;padding:0}.slide.nz .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}.slide.nz .cta{position:absolute;left:14px;bottom:14px;z-index:2;padding:7px 14px;font-size:.78rem;border-radius:10px;min-height:0;height:auto;line-height:1.2}
