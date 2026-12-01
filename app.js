@@ -204,8 +204,12 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("change", e => { if (e.target.id === "sort"){ F.sort = e.target.value; draw(true); } });
 $("#q").addEventListener("input", e => { const sy = $("#main").scrollTop, was = view; F = { cat: "", brand: "", q: e.target.value, sort: F.sort }; page = 24; if (view !== "list") view = "list"; draw(); navSync(was !== "list", sy); renderSug(e.target.value); });
-let sx = 0; document.addEventListener("touchstart", e => sx = e.touches[0].clientX, { passive: true });
-document.addEventListener("touchend", e => { if (view === "home" && e.target.closest(".hero")){ const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 40) go(slide + (d < 0 ? 1 : -1)); } }, { passive: true });
+/* Slider: ungli rakhte hi auto-timer ruk jata hai; swipe ke baad naye page ka 4.5 second ka timer shuru se chalta hai, phir agla page auto aata hai */
+const kick = () => { clearInterval(timer); if (view === "home") timer = setInterval(() => go(slide + 1), 4500); };
+let sx = 0, ht = false;
+document.addEventListener("touchstart", e => { sx = e.touches[0].clientX; ht = view === "home" && !!e.target.closest(".hero"); if (ht) clearInterval(timer); }, { passive: true });
+document.addEventListener("touchend", e => { if (!ht) return; ht = false; const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 40) go(slide + (d < 0 ? 1 : -1)); kick(); }, { passive: true });
+document.addEventListener("touchcancel", () => { if (ht) { ht = false; kick(); } }, { passive: true });
 /* Pink scroll indicator: same size as the old yellow one (5px x 70px), follows whichever page/sheet is scrolling */
 (function(){
   const app = $("#app"), box = document.createElement("div"); box.className = "si"; box.innerHTML = '<div class="sit" id="sit"></div>'; app.appendChild(box);
