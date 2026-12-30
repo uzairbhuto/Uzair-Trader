@@ -96,10 +96,16 @@ function draw(keep){
   $("#nav").innerHTML = [["home", "Home"], ["cats", "Categories"], ["wish", "Wishlist"], ["cart", "Cart"], ["acct", "Account"]].map(([k, t]) => `<button data-v="${k}" class="${view === k || (view === "list" && k === "cats") ? "on" : ""}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${t}${k === "cart" ? `<span class="badge">${cartCount() || ""}</span>` : ""}${k === "wish" ? `<span class="badge">${wish.length || ""}</span>` : ""}</button>`).join("");
   $("#cartBadge").textContent = cartCount() || ""; if ($("#fbadge")) $("#fbadge").textContent = cartCount() || "";
   $(".sb").style.display = ["cart", "acct"].includes(view) ? "none" : "";
+  if (view === "home") loopSetup();
   clearInterval(timer);
   if (view === "home") timer = setInterval(() => go(slide + 1), 4500);
 }
-function go(i){ slide = (i + SL.length) % SL.length; const s = $("#slides"); if (!s) return; s.style.transform = `translateX(-${slide * 100}%)`; document.querySelectorAll("#dots i").forEach((d, k) => d.classList.toggle("on", k === slide)); }
+/* Slider ghoomta rehta hai: dono siron par ek copy slide hoti hai, is liye aakhri se seedha pehli (aur pehli se seedha aakhri) aati hai */
+let pos = 0;
+function place(i, anim){ const s = $("#slides"); if (!s) return; s.style.transition = anim ? "" : "none"; s.style.transform = `translateX(-${(i + 1) * 100}%)`; if (!anim){ s.offsetWidth; s.style.transition = ""; } pos = i; }
+function loopSetup(){ const s = $("#slides"); if (!s) return; const a = s.firstElementChild.cloneNode(true), z = s.lastElementChild.cloneNode(true); s.append(a); s.prepend(z); place(slide, false); mark(); }
+function mark(){ document.querySelectorAll("#dots i").forEach((d, k) => d.classList.toggle("on", k === slide)); }
+function go(i){ if (!$("#slides")) return; if (pos !== slide) place(slide, false); place(i, true); slide = (i + SL.length) % SL.length; mark(); }
 /* ---- Android Back button / gesture support: har page history mein ek entry banata hai, Back dabane par pichla page aata hai ---- */
 let navDepth = 0;
 const navSnap = () => ({ view, F: Object.assign({}, F) });
